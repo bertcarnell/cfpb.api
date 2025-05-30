@@ -42,7 +42,7 @@ get_all_complaints <- function(quiet = TRUE, file = NA)
   download_file <- file.path(temp_dir, "complaints.csv.zip")
   csv_file <- file.path(temp_dir, "complaints.csv")
 
-  if (is.na(file) | !file.exists(file))
+  if (any(is.na(file)) || any(!file.exists(file)))
   {
     if (!quiet)
       cat("Downloading...\n")
