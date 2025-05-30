@@ -3,7 +3,7 @@
 #' Get all CFPB complaints
 #'
 #' @param quiet Should progress messages be printed?
-#' @param file if NA, the file will be downloaded.  If a file exists, it will be read and transformed.  If the file does not exist, it will be created.
+#' @param file if NA, the file will be downloaded.  If a file exists, it will be read and transformed.  If the file does not exist, it will be created. with this filename as a CSV
 #'
 #' @return A data frame:
 #' \describe{
@@ -51,7 +51,8 @@ get_all_complaints <- function(quiet = TRUE, file = NA)
     if (!quiet)
       cat("Unzipping...\n")
     utils::unzip(zipfile = download_file, exdir = temp_dir)
-    if (!file.exists(file))
+    # if the file argument was not NA, the we already know it did not exist, so copy there
+    if (!any(is.na(file)))
     {
       file.copy(from = csv_file, to = file)
     }
