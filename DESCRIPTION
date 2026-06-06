@@ -1,6 +1,6 @@
 Package: cfpb.api
 Title: CFPB API for Public Data
-Version: 0.0.3
+Version: 0.1.0
 Authors@R: 
     person(given = "Rob",
            family = "Carnell",

@@ -20,10 +20,9 @@ A data frame:
 \item{\code{issue}}{factor The issue the consumer identified in the complaint}
 \item{\code{date_received}}{POSIXlt The date the CFPB received the complaint}
 \item{\code{state}}{factor}
-\item{\code{consumer_disputed}}{factor Whether the consumer disputed the company’s response}
 \item{\code{product}}{factor The type of product the consumer identified in the complaint}
 \item{\code{has_narrative}}{boolean}
-\item{\code{company_response}}{factor }
+\item{\code{company_response}}{factor}
 \item{\code{company}}{string The complaint is about this company}
 \item{\code{submitted_via}}{factor How the complaint was submitted to the CFPB}
 \item{\code{date_sent_to_company}}{POSIXlt The date the CFPB sent the complaint to the company}
@@ -32,7 +31,6 @@ A data frame:
 \item{\code{timely}}{factor Whether the company gave a timely response}
 \item{\code{complaint_what_happened}}{string Consumer complaint narrative is the consumer-submitted description of "what happened" from the complaint.}
 \item{\code{sub_issue}}{factor The sub-issue the consumer identified in the complaint}
-\item{\code{consumer_consent_provided}}{factor Identifies whether the consumer opted in to publish their complaint narrative.}
 }
 }
 \description{
