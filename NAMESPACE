@@ -3,6 +3,8 @@
 export(get_all_complaints)
 export(query_companies)
 export(query_complaints)
+export(query_document)
+export(query_zip)
 importFrom(httr,GET)
 importFrom(httr,content)
 importFrom(httr,modify_url)

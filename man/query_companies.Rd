@@ -11,8 +11,6 @@ query_companies(
   company_received_max = NULL,
   company_received_min = NULL,
   company_response = NULL,
-  consumer_consent_provided = NULL,
-  consumer_disputed = NULL,
   date_received_max = NULL,
   date_received_min = NULL,
   has_narrative = NULL,
@@ -38,17 +36,13 @@ query_companies(
 
 \item{company_response}{(string array) Filter the results to only return these types of response by the company}
 
-\item{consumer_consent_provided}{(string array) Filter the results to only return these types of consent consumer provided}
-
-\item{consumer_disputed}{(string array) Filter the results to only return the specified state of consumer disputed, i.e. yes, no}
-
 \item{date_received_max}{(string) Return results with date < date_received_max (i.e. 2017-03-04)}
 
 \item{date_received_min}{(string) Return results with date >= date_received_min (i.e. 2017-03-04)}
 
 \item{has_narrative}{(string array) Filter the results to only return the specified state of whether it has narrative in the complaint or not, i.e. yes, no}
 
-\item{issue}{(string array) Filter the results to only return these types of issue and subissue, i.e. product-only: Getting a Loan, subproduct needs to include product, separated by '•', Getting a Loan•Cant qualify for a loan}
+\item{issue}{(string array) Filter the results to only return these types of issue and subissue, i.e. issue-only: Getting a Loan, subissue needs to include issue, separated by '•', Getting a Loan•Can't qualify for a loan}
 
 \item{product}{(string array) Filter the results to only return these types of product and subproduct, i.e. product-only: Mortgage, subproduct needs to include product, separated by '•', Mortgage•FHA mortgage}
 
@@ -66,7 +60,7 @@ query_companies(
 character vector matching text string
 }
 \description{
-API docs:  https://cfpb.github.io/api/ccdb/
+API docs:  https://cfpb.github.io/ccdb5-api/
 }
 \examples{
 \dontrun{

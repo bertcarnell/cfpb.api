@@ -13,13 +13,13 @@ query_complaints(
   format = NULL,
   no_aggs = NULL,
   no_highlight = NULL,
+  page = NULL,
+  search_after = NULL,
   company = NULL,
   company_public_response = NULL,
   company_received_max = NULL,
   company_received_min = NULL,
   company_response = NULL,
-  consumer_consent_provided = NULL,
-  consumer_disputed = NULL,
   date_received_max = NULL,
   date_received_min = NULL,
   has_narrative = NULL,
@@ -29,25 +29,37 @@ query_complaints(
   submitted_via = NULL,
   tags = NULL,
   timely = NULL,
-  zip_code = NULL
+  zip_code = NULL,
+  not_company = NULL,
+  not_company_public_response = NULL,
+  not_company_response = NULL,
+  not_issue = NULL,
+  not_product = NULL,
+  not_state = NULL,
+  not_tags = NULL,
+  not_zip = NULL
 )
 }
 \arguments{
 \item{search_term}{(string) Return results containing specific term}
 
-\item{field}{(string) If the parameter "search_term" has a value, use "field" to specify which field is searched. If not specified, "complaint_what_happened" will be searched.}
+\item{field}{(string) If the parameter "search_term" has a value, use "field" to specify which field is searched. If not specified, "complaint_what_happened" will be searched. Valid values: "complaint_what_happened", "company", "all"}
 
-\item{frm}{(integer) Return results starting from a specific index, only if format parameter is not specified, ignore otherwise}
+\item{frm}{(integer) Return results starting from a specific index, only if format parameter is not specified, ignore otherwise. Valid range: 0-10000}
 
-\item{size}{(integer) Limit the size of the results.  Max limit is 1000}
+\item{size}{(integer) Limit the size of the results}
 
-\item{sort}{(string) Return results sort in a particular order}
+\item{sort}{(string) Return results sorted in a particular order. Valid values: "relevance_desc", "relevance_asc", "created_date_desc", "created_date_asc"}
 
-\item{format}{(string) Format to be returned, if this parameter is not specified, frm/size parameters can be used properly, but if a format is specified for exporting, frm/size will be ignored}
+\item{format}{(string) Format to be returned. Valid values: "default", "json", "csv". If a format is specified for exporting, frm/size will be ignored}
 
-\item{no_aggs}{(boolean) Include aggregations in result or not, True means no aggregations will be included, False means aggregations will be included.}
+\item{no_aggs}{(boolean) True means no aggregations will be included, False means aggregations will be included}
 
-\item{no_highlight}{(boolean) Include highlight of search term in result or not, True means no highlighting will be included, False means highlighting will be included.}
+\item{no_highlight}{(boolean) True means no highlighting will be included, False means highlighting will be included}
+
+\item{page}{(integer) Page number for results. Valid range: 1-10000}
+
+\item{search_after}{(string) Cursor-based pagination token for deep pagination}
 
 \item{company}{(string array) Filter the results to only return these companies}
 
@@ -59,17 +71,13 @@ query_complaints(
 
 \item{company_response}{(string array) Filter the results to only return these types of response by the company}
 
-\item{consumer_consent_provided}{(string array) Filter the results to only return these types of consent consumer provided}
-
-\item{consumer_disputed}{(string array) Filter the results to only return the specified state of consumer disputed, i.e. yes, no}
-
 \item{date_received_max}{(string) Return results with date < date_received_max (i.e. 2017-03-04)}
 
 \item{date_received_min}{(string) Return results with date >= date_received_min (i.e. 2017-03-04)}
 
 \item{has_narrative}{(string array) Filter the results to only return the specified state of whether it has narrative in the complaint or not, i.e. yes, no}
 
-\item{issue}{(string array) Filter the results to only return these types of issue and subissue, i.e. product-only: Getting a Loan, subproduct needs to include product, separated by '•', Getting a Loan•Cant qualify for a loan}
+\item{issue}{(string array) Filter the results to only return these types of issue and subissue, i.e. issue-only: Getting a Loan, subissue needs to include issue, separated by '•', Getting a Loan•Can't qualify for a loan}
 
 \item{product}{(string array) Filter the results to only return these types of product and subproduct, i.e. product-only: Mortgage, subproduct needs to include product, separated by '•', Mortgage•FHA mortgage}
 
@@ -82,6 +90,22 @@ query_complaints(
 \item{timely}{(string array) Filter the results to show whether a response was timely}
 
 \item{zip_code}{(string array) Zip Code}
+
+\item{not_company}{(string array) Exclude results from these companies}
+
+\item{not_company_public_response}{(string array) Exclude results with these types of public response by the company}
+
+\item{not_company_response}{(string array) Exclude results with these types of response by the company}
+
+\item{not_issue}{(string array) Exclude results with these types of issue}
+
+\item{not_product}{(string array) Exclude results with these types of product}
+
+\item{not_state}{(string array) Exclude results from these states}
+
+\item{not_tags}{(string array) Exclude results with these types of tag}
+
+\item{not_zip}{(string array) Exclude results from these zip codes}
 }
 \value{
 A data frame:
@@ -92,10 +116,9 @@ A data frame:
 \item{\code{issue}}{factor The issue the consumer identified in the complaint}
 \item{\code{date_received}}{POSIXlt The date the CFPB received the complaint}
 \item{\code{state}}{factor}
-\item{\code{consumer_disputed}}{factor Whether the consumer disputed the company’s response}
 \item{\code{product}}{factor The type of product the consumer identified in the complaint}
 \item{\code{has_narrative}}{boolean}
-\item{\code{company_response}}{factor }
+\item{\code{company_response}}{factor}
 \item{\code{company}}{string The complaint is about this company}
 \item{\code{submitted_via}}{factor How the complaint was submitted to the CFPB}
 \item{\code{date_sent_to_company}}{POSIXlt The date the CFPB sent the complaint to the company}
@@ -104,11 +127,10 @@ A data frame:
 \item{\code{timely}}{factor Whether the company gave a timely response}
 \item{\code{complaint_what_happened}}{string Consumer complaint narrative is the consumer-submitted description of "what happened" from the complaint.}
 \item{\code{sub_issue}}{factor The sub-issue the consumer identified in the complaint}
-\item{\code{consumer_consent_provided}}{factor Identifies whether the consumer opted in to publish their complaint narrative.}
 }
 }
 \description{
-API docs:  https://cfpb.github.io/api/ccdb/
+API docs:  https://cfpb.github.io/ccdb5-api/
 }
 \examples{
 \dontrun{
